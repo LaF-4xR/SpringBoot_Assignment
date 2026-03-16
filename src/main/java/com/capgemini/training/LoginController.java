@@ -16,8 +16,7 @@ public class LoginController {
 	@Autowired
 	LoginServices loginServices;
 	
-	@Autowired
-	UserEntity userEntity;
+	
 	
 	@GetMapping("/")
 	public String loginPage() {
@@ -26,11 +25,22 @@ public class LoginController {
 	
 	@PostMapping("/login")
 	public String validate(String user, String password) {
+		String page = null;
 		System.out.println(user);
 		System.out.println(password);
-		if(user.isEmpty()||password.isEmpty())
-			return "login.jsp";
-		return "home.jsp";
+		
+		boolean flag = loginServices.validateUser(user, password);
+		if(flag) {
+			page = "home.jsp";
+		}else {
+			page = "login.jsp";
+		}
+		return page;
+	}
+	
+	@GetMapping("/sign-up")
+	public String signUp() {
+		return "register.html";
 	}
 	
 	@PostMapping("/register")

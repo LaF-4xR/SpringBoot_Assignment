@@ -12,4 +12,15 @@ public class LoginServices {
 	public UserEntity registerUser(UserEntity userEntity) {
 		return repository.save(userEntity);
 	}
+	
+	public boolean validateUser(String user, String password) {
+
+        UserEntity userEntity = repository.findByUserAndPassword(user, password);
+
+        if(userEntity != null) {
+            return true;
+        }
+
+        return false;
+    }
 }

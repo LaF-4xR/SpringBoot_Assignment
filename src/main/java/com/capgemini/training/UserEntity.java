@@ -24,7 +24,7 @@ public class UserEntity {
 	@Column(name = "password")
 	private String password;
 	
-	@Column(name = "user")
+	@Column(name = "username")
 	private String user;
 
 	public String getUser() {
