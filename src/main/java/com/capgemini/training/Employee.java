@@ -5,7 +5,7 @@ public class Employee {
 	private String empId;
 	private String empName;
 	private String empEmail;
-	
+	 
 	public String getEmpId() {
 		return empId;
 	}
