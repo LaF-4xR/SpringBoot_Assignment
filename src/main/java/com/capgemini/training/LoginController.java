@@ -45,6 +45,8 @@ public class LoginController {
 	    System.out.println("User : " + user);
 	    System.out.println("Email : " + email);
 	    System.out.println("Password : " + password);
+	    
+	    UserEntity userEntity = new UserEntity();
 
 	    userEntity.setName(name);
 	    userEntity.setUser(user);

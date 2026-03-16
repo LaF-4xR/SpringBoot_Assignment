@@ -7,9 +7,9 @@ import org.springframework.stereotype.Service;
 public class LoginServices {
 
 	@Autowired
-	LoginRepository loginRepository;
+	LoginRepository repository;
 	
 	public UserEntity registerUser(UserEntity userEntity) {
-		return loginRepository.save(userEntity);
+		return repository.save(userEntity);
 	}
 }
